@@ -1,0 +1,1392 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Awesome Indie 三库研究报告</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f8a69'/%3E%3Cpath d='M8 21.5 14 8h3.4l6.6 13.5h-3.8l-1.2-2.7h-6.6l-1.1 2.7H8Zm5.6-5.6h4.1l-2.1-4.7-2 4.7Z' fill='white'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #f7f9fb;
+      --paper: #ffffff;
+      --ink: #17202a;
+      --muted: #64748b;
+      --line: #d9e2ec;
+      --line-strong: #aebccd;
+      --green: #0f8a69;
+      --green-soft: #e7f6f1;
+      --amber: #c47a12;
+      --amber-soft: #fff3df;
+      --blue: #2764c4;
+      --blue-soft: #eaf1ff;
+      --coral: #d65a3f;
+      --coral-soft: #fff0eb;
+      --violet: #6d5bd0;
+      --violet-soft: #f0edff;
+      --red: #b6413c;
+      --shadow: 0 18px 45px rgba(23, 32, 42, .08);
+      --radius: 8px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(120deg, rgba(39, 100, 196, .08), rgba(15, 138, 105, 0) 38%),
+        linear-gradient(240deg, rgba(214, 90, 63, .09), rgba(196, 122, 18, 0) 42%),
+        linear-gradient(180deg, rgba(231, 246, 241, .65), rgba(247, 249, 251, 0) 360px),
+        var(--bg);
+      line-height: 1.72;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .progress {
+      position: fixed;
+      inset: 0 auto auto 0;
+      z-index: 20;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--green), var(--amber), var(--blue));
+      box-shadow: 0 0 12px rgba(15, 138, 105, .35);
+    }
+
+    header.hero {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+      padding: 54px 0 28px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) 380px;
+      gap: 34px;
+      align-items: end;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 760;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 900px;
+      font-size: clamp(36px, 5vw, 72px);
+      line-height: 1.04;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 780px;
+      margin: 22px 0 0;
+      color: #3b4a5a;
+      font-size: 18px;
+    }
+
+    .hero-panel {
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .92), rgba(255, 255, 255, .8)),
+        linear-gradient(135deg, rgba(15, 138, 105, .12), rgba(39, 100, 196, .1));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-panel strong {
+      display: block;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    .stamp-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stamp {
+      min-height: 82px;
+      border: 1px solid rgba(174, 188, 205, .76);
+      border-radius: var(--radius);
+      padding: 12px;
+      background: rgba(255, 255, 255, .82);
+    }
+
+    .stamp b {
+      display: block;
+      font-size: 22px;
+      line-height: 1.1;
+    }
+
+    .stamp span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .layout {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto 68px;
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      gap: 32px;
+    }
+
+    .layout > *,
+    main,
+    section,
+    .repo-card,
+    .mini-card,
+    .case-card,
+    .resource-card,
+    .principle,
+    .warning {
+      min-width: 0;
+    }
+
+    nav.toc {
+      position: sticky;
+      top: 22px;
+      align-self: start;
+      background: rgba(255, 255, 255, .8);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 24px rgba(23, 32, 42, .05);
+    }
+
+    nav.toc a {
+      display: block;
+      padding: 8px 9px;
+      border-radius: 6px;
+      color: #334155;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    nav.toc a:hover,
+    nav.toc a.active {
+      background: var(--green-soft);
+      color: #075f49;
+      text-decoration: none;
+    }
+
+    main {
+      display: grid;
+      gap: 24px;
+    }
+
+    section {
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .98), rgba(255, 255, 255, .92)),
+        linear-gradient(120deg, rgba(234, 241, 255, .45), rgba(255, 243, 223, .36));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: clamp(22px, 4vw, 38px);
+      box-shadow: 0 14px 32px rgba(23, 32, 42, .04);
+    }
+
+    section.reveal {
+      opacity: 1;
+      transform: none;
+      transition: box-shadow .45s ease, border-color .45s ease;
+    }
+
+    section.reveal.show {
+      border-color: #c6d5e4;
+      box-shadow: 0 18px 40px rgba(23, 32, 42, .06);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: clamp(26px, 3.2vw, 42px);
+      line-height: 1.16;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 28px 0 10px;
+      font-size: 22px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    h4 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+
+    .lead {
+      margin: 0 0 24px;
+      max-width: 820px;
+      color: #405165;
+      font-size: 17px;
+    }
+
+    .grid-3,
+    .repo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .repo-card,
+    .mini-card,
+    .case-card,
+    .resource-card,
+    .principle,
+    .warning {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fbfcfe;
+      padding: 18px;
+    }
+
+    .repo-card {
+      display: grid;
+      gap: 14px;
+      min-height: 288px;
+    }
+
+    .repo-card .name {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .repo-card .name a {
+      color: var(--ink);
+      font-weight: 780;
+      font-size: 18px;
+      line-height: 1.25;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      color: #075f49;
+      background: var(--green-soft);
+      border: 1px solid #bce3d8;
+      font-size: 12px;
+      font-weight: 680;
+      white-space: nowrap;
+    }
+
+    .tag.amber {
+      color: #7c4708;
+      background: var(--amber-soft);
+      border-color: #f2d6a8;
+    }
+
+    .tag.blue {
+      color: #183e80;
+      background: var(--blue-soft);
+      border-color: #cbdafe;
+    }
+
+    .tag.coral {
+      color: #83311f;
+      background: var(--coral-soft);
+      border-color: #f2c6b9;
+    }
+
+    .tag.violet {
+      color: #433289;
+      background: var(--violet-soft);
+      border-color: #d9d2ff;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat {
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+    }
+
+    .stat b {
+      display: block;
+      font-size: 18px;
+      line-height: 1.15;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--line);
+      padding: 13px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      color: #334155;
+      background: #f1f5f9;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .matrix td:first-child,
+    .matrix th:first-child {
+      width: 170px;
+      font-weight: 760;
+      color: var(--ink);
+    }
+
+    .callout {
+      border-left: 4px solid var(--green);
+      background: linear-gradient(90deg, var(--green-soft), rgba(231, 246, 241, .2));
+      padding: 18px 20px;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      margin: 22px 0;
+    }
+
+    .callout p {
+      margin: 0;
+    }
+
+    .flow {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .flow::before {
+      content: "";
+      position: absolute;
+      top: 32px;
+      left: 8%;
+      right: 8%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--green), var(--amber), var(--blue));
+      opacity: .35;
+    }
+
+    .flow-step {
+      position: relative;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 50px 16px 16px;
+      min-height: 172px;
+    }
+
+    .dot {
+      position: absolute;
+      top: 20px;
+      left: 16px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--paper);
+      border: 6px solid var(--green);
+      box-shadow: 0 0 0 6px rgba(15, 138, 105, .12);
+    }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .case-card {
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .92), rgba(255, 255, 255, .98)),
+        linear-gradient(135deg, rgba(39, 100, 196, .12), rgba(15, 138, 105, .08) 44%, rgba(196, 122, 18, .08));
+      border-top: 4px solid var(--green);
+    }
+
+    .case-card:nth-child(2n) { border-top-color: var(--blue); }
+    .case-card:nth-child(3n) { border-top-color: var(--amber); }
+    .case-card:nth-child(4n) { border-top-color: var(--coral); }
+
+    .case-card.long {
+      display: grid;
+      gap: 10px;
+      padding: 22px;
+    }
+
+    .case-card.long h3 {
+      margin-top: 0;
+      font-size: 24px;
+    }
+
+    .case-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 4px 0;
+    }
+
+    .case-kpi {
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: rgba(255, 255, 255, .78);
+      padding: 10px;
+    }
+
+    .case-kpi b {
+      display: block;
+      font-size: 16px;
+      line-height: 1.2;
+    }
+
+    .case-kpi span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .case-notes {
+      display: grid;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .case-notes p {
+      border-left: 3px solid rgba(15, 138, 105, .45);
+      padding-left: 10px;
+    }
+
+    .case-card p {
+      margin: 8px 0 0;
+      color: #405165;
+    }
+
+    .case-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 10px 0 0;
+    }
+
+    .case-summary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+
+    .case-summary .mini-card {
+      background: #fff;
+      border-top: 3px solid var(--green);
+    }
+
+    .case-summary .mini-card:nth-child(2) { border-top-color: var(--blue); }
+    .case-summary .mini-card:nth-child(3) { border-top-color: var(--amber); }
+    .case-summary .mini-card:nth-child(4) { border-top-color: var(--coral); }
+
+    .repo-tabs,
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0;
+    }
+
+    button.tab,
+    button.filter {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: #fff;
+      color: #334155;
+      padding: 8px 13px;
+      font: inherit;
+      font-size: 13px;
+      line-height: 1.2;
+      cursor: pointer;
+    }
+
+    button.tab.active,
+    button.filter.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .sample-panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      background: #fbfcfe;
+      min-height: 260px;
+    }
+
+    .sample-panel ul {
+      margin: 10px 0 0;
+      padding-left: 20px;
+    }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .resource-card[data-hidden="true"] {
+      display: none;
+    }
+
+    .resource-card p,
+    .mini-card p,
+    .principle p,
+    .warning p {
+      margin: 8px 0 0;
+      color: #405165;
+    }
+
+    .score {
+      display: grid;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .bar {
+      display: grid;
+      grid-template-columns: 150px 1fr 44px;
+      gap: 12px;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .bar-track {
+      height: 10px;
+      background: #e8eef5;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: var(--value);
+      background: linear-gradient(90deg, var(--green), var(--blue));
+      border-radius: inherit;
+      transform-origin: left;
+      animation: grow .9s ease both;
+    }
+
+    @keyframes grow {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .source-list {
+      display: grid;
+      gap: 10px;
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: 14px;
+    }
+
+    .source-list li {
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+    }
+
+    .kbd {
+      display: inline-flex;
+      align-items: center;
+      min-height: 22px;
+      padding: 2px 7px;
+      border: 1px solid var(--line-strong);
+      border-radius: 5px;
+      background: #fff;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 680;
+    }
+
+    .footer-note {
+      width: min(var(--max), calc(100% - 40px));
+      margin: -30px auto 58px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .layout,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      nav.toc {
+        position: static;
+      }
+
+      .grid-3,
+      .repo-grid,
+      .flow,
+      .case-grid,
+      .case-summary,
+      .resource-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .flow::before {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      header.hero,
+      .layout,
+      .footer-note {
+        width: min(100% - 24px, var(--max));
+      }
+
+      .stamp-row,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 20px;
+      }
+
+      .bar {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: clamp(31px, 10vw, 42px);
+        line-height: 1.08;
+      }
+
+      h2 {
+        font-size: 28px;
+      }
+
+      .hero p,
+      .lead {
+        font-size: 15px;
+      }
+
+      .case-card.long {
+        padding: 18px;
+      }
+
+      .case-kpis {
+        grid-template-columns: 1fr;
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+
+  <header class="hero" id="top">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">GitHub Awesome List Research · 2026-06-03</p>
+        <h1>三个 Indie Hacker 资源库，到底应该怎么读、怎么用、怎么转成行动？</h1>
+        <p>这份网页报告研究了 <a href="https://github.com/mezod/awesome-indie">mezod/awesome-indie</a>、<a href="https://github.com/johackim/awesome-indiehackers">johackim/awesome-indiehackers</a>、<a href="https://github.com/iAmCorey/awesome-indie-hacker-tools">iAmCorey/awesome-indie-hacker-tools</a>。重点不是把链接重排一遍，而是解释它们背后的独立开发方法论、可复用的启动路径、工具栈选择，以及多个公开成功案例的共同模式。</p>
+      </div>
+      <aside class="hero-panel" aria-label="报告摘要">
+        <strong>快速结论</strong>
+        <div class="stamp-row">
+          <div class="stamp"><b>11.4k</b><span>mezod 仓库 stars，经典入口</span></div>
+          <div class="stamp"><b>217</b><span>iAmCorey README 链接数，偏工具栈</span></div>
+          <div class="stamp"><b>13</b><span>长案例拆解：高收入项目 + 经典案例</span></div>
+          <div class="stamp"><b>1 页</b><span>本地静态 HTML，可直接浏览</span></div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="toc" aria-label="页面目录">
+      <a href="#overview">总览判断</a>
+      <a href="#repos">三个仓库画像</a>
+      <a href="#examples">内容示例</a>
+      <a href="#principles">核心观点</a>
+      <a href="#cases">成功案例</a>
+      <a href="#playbook">启动路线图</a>
+      <a href="#tools">工具栈示例</a>
+      <a href="#risks">风险与筛选</a>
+      <a href="#sources">来源</a>
+    </nav>
+
+    <main>
+      <section class="reveal" id="overview">
+        <h2>总览判断</h2>
+        <p class="lead">三者不是替代关系，而是覆盖了独立开发的三个层面：先理解独立开发为什么可行，再找到值得长期跟踪的人和内容，最后把产品从想法推到上线。</p>
+
+        <div class="repo-grid">
+          <article class="repo-card">
+            <div class="name"><a href="https://github.com/mezod/awesome-indie">mezod/awesome-indie</a><span class="tag">经典入口</span></div>
+            <p>定位是“帮助独立开发者通过自己的代码赚钱”。它像一张独立开发领域的知识地图：社区、播客、文章、案例、书、工具和课程都在里面。</p>
+            <div class="stats">
+              <div class="stat"><b>11,426</b><span>Stars</span></div>
+              <div class="stat"><b>715</b><span>Forks</span></div>
+              <div class="stat"><b>2024-06</b><span>最近 push</span></div>
+            </div>
+          </article>
+
+          <article class="repo-card">
+            <div class="name"><a href="https://github.com/johackim/awesome-indiehackers">johackim/awesome-indiehackers</a><span class="tag amber">人物导航</span></div>
+            <p>更轻，更像“值得关注的人、博客、书、播客、社区清单”。它不负责工具选型，也不做长解释，适合快速建立信息源。</p>
+            <div class="stats">
+              <div class="stat"><b>598</b><span>Stars</span></div>
+              <div class="stat"><b>47</b><span>Forks</span></div>
+              <div class="stat"><b>2026-03</b><span>最近 push</span></div>
+            </div>
+          </article>
+
+          <article class="repo-card">
+            <div class="name"><a href="https://github.com/iAmCorey/awesome-indie-hacker-tools">iAmCorey/awesome-indie-hacker-tools</a><span class="tag blue">工具栈清单</span></div>
+            <p>中文语境强，覆盖“灵感、原型、UI、开发、数据库、登录、支付、部署、推广、统计、SEO”。最适合拿来当出海产品的启动 checklist。</p>
+            <div class="stats">
+              <div class="stat"><b>1,353</b><span>Stars</span></div>
+              <div class="stat"><b>158</b><span>Forks</span></div>
+              <div class="stat"><b>2026-05</b><span>最近 push</span></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="callout">
+          <p><strong>一句话策略：</strong>用 mezod 建立独立开发的认知框架，用 johackim 建立长期输入源，用 iAmCorey 把产品上线链路拆成工具选择和执行任务。</p>
+        </div>
+      </section>
+
+      <section class="reveal" id="repos">
+        <h2>三个仓库画像</h2>
+        <p class="lead">下面是按用途、维护、内容密度和盲区做的横向对比。统计来自 GitHub API 和 README 抓取，时间点为 2026-06-03。</p>
+
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th>维度</th>
+              <th>mezod/awesome-indie</th>
+              <th>johackim/awesome-indiehackers</th>
+              <th>iAmCorey/awesome-indie-hacker-tools</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>核心用途</td>
+              <td>系统理解“独立开发者如何赚钱”。</td>
+              <td>快速找到可跟踪的人、博客、书、播客。</td>
+              <td>从产品构想到上线运营的工具栈候选池。</td>
+            </tr>
+            <tr>
+              <td>内容结构</td>
+              <td>Communities、Newsletters、Podcasts、Talks、Posts、Blogs、Case Studies、Books、Tools、Courses。</td>
+              <td>Indie Hackers、Blogs、Books、Podcasts、Communities、Courses、YouTube Channels。</td>
+              <td>灵感、原型、UI、图标、字体、模板、前后端、数据库、登录、支付、部署、推广、统计、SEO。</td>
+            </tr>
+            <tr>
+              <td>优势</td>
+              <td>老牌、影响力大、覆盖方法论和案例，适合作为独立开发领域的“入门教材”。</td>
+              <td>短、轻、最近有更新，人物名单较现代，适合订阅信息流。</td>
+              <td>中文友好，工具覆盖广，特别贴近“出海产品”从 0 到 1 的执行链路。</td>
+            </tr>
+            <tr>
+              <td>弱点</td>
+              <td>最近 push 停在 2024 年，部分链接、价格和社区活跃度可能过期。</td>
+              <td>解释少，不适合直接指导选型；更多是入口而不是分析。</td>
+              <td>描述有时偏模板化，工具质量需要二次筛选；部分价格/状态可能随时间变化。</td>
+            </tr>
+            <tr>
+              <td>最适合谁</td>
+              <td>刚进入 indie/bootstrapping 领域、想理解历史脉络的人。</td>
+              <td>想建立 X/Twitter、博客、播客输入源的人。</td>
+              <td>已经准备做一个 SaaS、AI 工具、Chrome 插件或出海小产品的人。</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="reveal" id="examples">
+        <h2>内容示例：不是链接堆，而是行动线索</h2>
+        <p class="lead">点击下方切换，可以看到每个库里最有代表性的内容样本，以及应该如何解读这些样本。</p>
+
+        <div class="repo-tabs" role="tablist" aria-label="仓库内容示例">
+          <button class="tab active" type="button" data-target="mezod">mezod</button>
+          <button class="tab" type="button" data-target="johackim">johackim</button>
+          <button class="tab" type="button" data-target="iamcorey">iAmCorey</button>
+        </div>
+
+        <div class="sample-panel" id="samplePanel">
+          <h3>mezod/awesome-indie：从认知、案例到书单</h3>
+          <p>代表内容包括 IndieHackers、Hacker News、Startups for the Rest of Us、Bootstrapped Web、Pieter Levels 的 12 Startups in 12 Months、Patrick McKenzie 的营销文章、Nomad List、Carrd、Baremetrics、FeedbackPanda 相关资源。</p>
+          <ul>
+            <li><strong>怎么读：</strong>先读 Posts 和 Case Studies，不要一上来就囤工具。</li>
+            <li><strong>核心信号：</strong>小产品、可盈利、透明复盘、低固定成本、直接接触用户。</li>
+            <li><strong>适合产出：</strong>整理 10 个市场痛点、5 个可复刻分发渠道、3 个可测试 MVP。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="reveal" id="principles">
+        <h2>三个库共同指向的核心观点</h2>
+        <p class="lead">独立开发不是“一个人写完所有代码”的浪漫叙事，而是把产品范围、分发渠道、成本结构和个人节奏压到可承受的规模。</p>
+
+        <div class="grid-3">
+          <article class="principle">
+            <h4>1. 小市场不是缺点</h4>
+            <p>mezod 的案例和书单反复指向 Micro-SaaS、niche market、tiny product。独立开发的优势不是吞掉大市场，而是用极低团队成本服务一个具体痛点。</p>
+          </article>
+          <article class="principle">
+            <h4>2. 分发常常先于产品</h4>
+            <p>johackim 收录的人物大多不是“只写代码”的角色，他们持续写博客、发帖、做播客、在 X 上 build in public。产品发布时，信任已经在积累。</p>
+          </article>
+          <article class="principle">
+            <h4>3. 工具栈的目标是降低试错成本</h4>
+            <p>iAmCorey 的价值不在于告诉你“唯一正确工具”，而是把身份登录、支付、部署、统计、SEO 这些重复环节标准化，让你更快验证需求。</p>
+          </article>
+        </div>
+
+        <div class="flow" aria-label="独立开发动作链路">
+          <div class="flow-step"><span class="dot"></span><h4>发现痛点</h4><p>自己的问题、社区高频抱怨、已有工具太重或太贵。</p></div>
+          <div class="flow-step"><span class="dot"></span><h4>缩小范围</h4><p>只做一个可收费场景，而不是完整平台。</p></div>
+          <div class="flow-step"><span class="dot"></span><h4>公开发布</h4><p>Product Hunt、Hacker News、Reddit、X、垂直社区。</p></div>
+          <div class="flow-step"><span class="dot"></span><h4>复利运营</h4><p>内容、SEO、用户案例、模板、工具链复用。</p></div>
+        </div>
+      </section>
+
+      <section class="reveal" id="cases">
+        <h2>启动成功案例拆解：从赚钱多的项目里看可复用模式</h2>
+        <p class="lead">下面选的案例优先来自这三个库直接收录的人物、案例或相关资源，并补入同一 Indie Hackers 生态里公开资料较完整的高收入项目。收入数字均按公开访谈/报道时点记录，不代表今天的实时收入；重点看“为什么能收费、怎么拿到用户、哪些动作可以迁移”。</p>
+
+        <div class="case-summary">
+          <article class="mini-card">
+            <h4>收入最高的一类</h4>
+            <p>HeadshotPro、ShipFast、Plausible、Testimonial.to、Carrd 等已经进入六位数月收入或百万 ARR 量级的公开案例。</p>
+          </article>
+          <article class="mini-card">
+            <h4>最适合新手学习的一类</h4>
+            <p>FeedbackPanda、Bannerbear、TypingMind 的路径更容易拆成“窄市场 + 明确工作流 + 可见分发”。</p>
+          </article>
+          <article class="mini-card">
+            <h4>最值得警惕的一类</h4>
+            <p>模板、AI 热点和社区项目都可能快速起量，但质量、安全、同质化和平台变化会很快反噬。</p>
+          </article>
+          <article class="mini-card">
+            <h4>最核心的共性</h4>
+            <p>不是技术多难，而是切入点够窄、收费理由够清楚、分发渠道够具体、成本结构足够轻。</p>
+          </article>
+        </div>
+
+        <div class="case-grid">
+          <article class="case-card long">
+            <h3>Indie Hackers：内容社区被 Stripe 收购</h3>
+            <div class="case-meta"><span class="tag">社区</span><span class="tag amber">2017 收购</span><span class="tag blue">$8k/月报道时点</span></div>
+            <div class="case-kpis">
+              <div class="case-kpi"><b>10 个月左右</b><span>从启动到被收购</span></div>
+              <div class="case-kpi"><b>$8k/月</b><span>They Got Acquired 记录</span></div>
+              <div class="case-kpi"><b>内容 + 社区</b><span>核心资产</span></div>
+            </div>
+            <p>mezod 把 IndieHackers 放在社区和案例位置。这个案例的关键不是技术复杂度，而是把“透明收入、真实访谈、独立盈利项目”变成了一个社区标准。2016 年前后，很多创业内容仍然围绕融资、增长神话和硅谷叙事；Indie Hackers 反过来要求创始人公开收入、渠道、失败和执行细节，正好满足了 bootstrapper 对真实样本的需求。</p>
+            <div class="case-notes">
+              <p><strong>为什么能赚钱：</strong>它先聚合高质量故事，再吸引创业者、支付工具、SaaS 服务商和课程/社区生态，商业价值来自“精准人群入口”。</p>
+              <p><strong>增长动作：</strong>访谈本身就是 SEO 内容；收入数字和真实复盘天然适合传播；社区成员又会不断贡献新案例。</p>
+              <p><strong>可复用点：</strong>如果你做 B2B 工具，可以先做一个窄领域案例库、排行榜、模板库或社区，建立目标用户信任，再承接工具或服务。</p>
+            </div>
+          </article>
+
+          <article class="case-card long">
+            <h3>Nomad List / Remote OK：把个人痛点做成运动入口</h3>
+            <div class="case-meta"><span class="tag">远程工作</span><span class="tag amber">自用痛点</span><span class="tag blue">产品组合</span></div>
+            <div class="case-kpis">
+              <div class="case-kpi"><b>$15k + $5k/月</b><span>Levels 文章早期记录</span></div>
+              <div class="case-kpi"><b>$250k MRR</b><span>第三方案例库阶段性估算</span></div>
+              <div class="case-kpi"><b>社区身份</b><span>数字游民 / 远程工作</span></div>
+            </div>
+            <p>mezod 的 Case Studies 指向 Pieter Levels 的 Nomad List 复盘。早期版本不是大型 SaaS，而是围绕数字游民选择城市、远程工作机会和社区身份形成产品组合：城市数据、远程职位、会员社区、内容曝光彼此互相导流。它真正厉害的地方是“人群先行”：不是先想功能，而是先占住一个正在扩大的身份标签。</p>
+            <div class="case-notes">
+              <p><strong>为什么能赚钱：</strong>远程工作者愿意为城市信息、工作机会和社区连接付费；企业也愿意为招聘曝光付费。</p>
+              <p><strong>增长动作：</strong>公开构建、HN/Product Hunt 发布、SEO 城市页、远程工作趋势、创始人个人品牌共同驱动。</p>
+              <p><strong>可复用点：</strong>先服务一个身份群体，再围绕同一群体做数据、目录、招聘、会员、工具，而不是每次从零找市场。</p>
+            </div>
+          </article>
+
+          <article class="case-card long">
+            <h3>FeedbackPanda：窄市场、强痛点、两人团队退出</h3>
+            <div class="case-meta"><span class="tag">EdTech SaaS</span><span class="tag amber">$55k MRR</span><span class="tag blue">七位数出售</span></div>
+            <div class="case-kpis">
+              <div class="case-kpi"><b>$55k MRR</b><span>公开访谈记录</span></div>
+              <div class="case-kpi"><b>约 5,000</b><span>客户报道时点</span></div>
+              <div class="case-kpi"><b>2 人团队</b><span>创始人运营</span></div>
+            </div>
+            <p>johackim 收录 Arvid Kahl，mezod 书单收录 Zero to Sold。FeedbackPanda 面向在线英语教师，解决课后反馈、学生记录和模板复用问题。这个市场外人看起来很小，但教师每天重复写反馈，时间成本明确，愿意为节省工作量付费。Indie Hackers Podcast 和 They Got Acquired 都记录其在两年内做到约 $55k MRR，并在 2019 年卖给 SureSwift Capital。</p>
+            <div class="case-notes">
+              <p><strong>为什么能赚钱：</strong>痛点频率高、节省时间可感知、用户群体之间有口碑传播，且订阅价格能被节省的时间解释。</p>
+              <p><strong>增长动作：</strong>深入用户社区、做长尾内容、突出真实教师故事，不靠大规模广告。</p>
+              <p><strong>可复用点：</strong>最好的小产品经常来自“外人看不见、从业者每天被折磨”的流程问题。</p>
+            </div>
+          </article>
+
+          <article class="case-card long">
+            <h3>Carrd：约束功能，极致打磨一个页面</h3>
+            <div class="case-meta"><span class="tag">No-code</span><span class="tag amber">$1M+ ARR AMA</span><span class="tag blue">低价年费</span></div>
+            <div class="case-kpis">
+              <div class="case-kpi"><b>$1M+ ARR</b><span>Reddit AMA 时点</span></div>
+              <div class="case-kpi"><b>300 万+</b><span>站点 AMA 时点</span></div>
+              <div class="case-kpi"><b>1 页网站</b><span>产品边界</span></div>
+            </div>
+            <p>mezod 的 Case Studies 收录 The Making of Carrd。AJ 在 Reddit AMA 中说 Carrd 做到 $1M ARR、300 万站点，并强调它从 HTML5 UP/模板经验演化而来。Carrd 的重要启发不是“做建站工具”，而是只做一页站，把边界变成产品体验。它没有试图复制 Webflow、Wix、Squarespace，而是抓住了 link-in-bio、个人页、活动页、简单 landing page 这些轻量需求。</p>
+            <div class="case-notes">
+              <p><strong>为什么能赚钱：</strong>价格低、上手快、场景明确，用户可以先免费创建，遇到自定义域名、表单、更多站点等需求再付费。</p>
+              <p><strong>增长动作：</strong>产品输出本身就是传播；用户创建的网站会把 Carrd 带到更多人面前。</p>
+              <p><strong>可复用点：</strong>独立产品要敢于限制范围。范围越窄，越容易做到清晰、便宜、可传播。</p>
+            </div>
+          </article>
+
+          <article class="case-card long">
+            <h3>Baremetrics：骑上 Stripe 生态早期增长浪潮</h3>
+            <div class="case-meta"><span class="tag">Analytics</span><span class="tag amber">$83k/月访谈时点</span><span class="tag blue">生态位</span></div>
+            <div class="case-kpis">
+              <div class="case-kpi"><b>$83k/月</b><span>Indie Hackers 访谈标题</span></div>
+              <div class="case-kpi"><b>$1M+/年</b><span>Josh 项目页描述</span></div>
+              <div class="case-kpi"><b>Stripe 生态</b><span>平台旁边的工具</span></div>
+            </div>
+            <p>mezod 的 Case Studies 把 Baremetrics 描述为“riding the wave”。Josh Pigford 的项目页写到 Baremetrics 后来超过 $1M/年收入；Indie Hackers 早期访谈标题记录它曾增长到 $83k/月。它抓住的是 Stripe 订阅业务增长后，创始人需要更直观指标面板的生态空缺。</p>
+            <div class="case-notes">
+              <p><strong>为什么能赚钱：</strong>订阅业务越多，创始人越需要 MRR、churn、LTV 等指标；这些指标直接影响经营决策。</p>
+              <p><strong>增长动作：</strong>利用 Stripe 生态的开发者关注度，提供一接入就能看到价值的仪表盘。</p>
+              <p><strong>可复用点：</strong>寻找快速增长平台旁边的“缺失工具”：报表、迁移、模板、监控、自动化。</p>
+            </div>
+          </article>
+
+          <article class="case-card long">
+            <h3>ShipFast / Marc Lou：把自己的重复劳动产品化</h3>
+            <div class="case-meta"><span class="tag">模板</span><span class="tag amber">$63k/60天报道</span><span class="tag blue">build in public</span></div>
+            <div class="case-kpis">
+              <div class="case-kpi"><b>$63k</b><span>60 天报道收入</span></div>
+              <div class="case-kpi"><b>$36.4k</b><span>2023-09 月收入报道</span></div>
+              <div class="case-kpi"><b>模板资产</b><span>重复流程产品化</span></div>
+            </div>
+            <p>johackim 收录 Marc Lou。Indie Hackers 的 ShipFast 案例写到该 Next.js boilerplate 在 60 天内产生约 $63k 收入。这个产品的本质是把独立开发者每次都要重复做的登录、支付、邮件、落地页、SEO、数据库、部署等工作打包出售。它卖的不是“代码文件”，而是独立开发者最缺的启动速度和确定感。</p>
+            <div class="case-notes">
+              <p><strong>为什么能赚钱：</strong>目标用户很清楚：想更快上线 SaaS/AI 工具的开发者；节省时间可以直接转成愿付价格。</p>
+              <p><strong>增长动作：</strong>Product Hunt、X build in public、夸张但高记忆度的发布视频、创始人持续展示收入和发货速度。</p>
+              <p><strong>反面提醒：</strong>模板产品容易被质疑质量、安全和同质化；卖速度不能牺牲基础安全和可维护性。</p>
+            </div>
+          </article>
+
+          <article class="case-card long">
+            <h3>TypingMind / Tony Dinh：抓住新 API 窗口</h3>
+            <div class="case-meta"><span class="tag">AI UI</span><span class="tag amber">$10k/月访谈</span><span class="tag blue">速度窗口</span></div>
+            <div class="case-kpis">
+              <div class="case-kpi"><b>$10k/月</b><span>Indie Hackers 访谈</span></div>
+              <div class="case-kpi"><b>几个月</b><span>从 API 窗口到收入</span></div>
+              <div class="case-kpi"><b>AI 工作流</b><span>更好 UI 封装</span></div>
+            </div>
+            <p>johackim 收录 Tony Dinh。Indie Hackers 访谈记录 TypingMind 在 ChatGPT/API 生态爆发后几个月做到 $10k/月。它不是训练模型，而是围绕新技术入口补一个更好用的用户界面：更好的会话管理、提示词管理、模型选择、本地数据控制和高级用户体验。</p>
+            <div class="case-notes">
+              <p><strong>为什么能赚钱：</strong>用户已经被 ChatGPT 教育，付费意愿存在；TypingMind 提供的是更专业、更可控的界面。</p>
+              <p><strong>增长动作：</strong>快速跟进 OpenAI API 发布窗口，在开发者和 AI 早期用户社区传播。</p>
+              <p><strong>可复用点：</strong>当新平台释放 API，独立开发者最现实的机会通常是工作流、UI、导入导出、团队协作和垂直化封装。</p>
+            </div>
+          </article>
+
+          <article class="case-card long">
+            <h3>Plausible：开源、隐私叙事和付费托管</h3>
+            <div class="case-meta"><span class="tag">Open Source SaaS</span><span class="tag amber">$1M ARR</span><span class="tag blue">隐私分析</span></div>
+            <div class="case-kpis">
+              <div class="case-kpi"><b>$1M ARR</b><span>官网记录 2022 跨过</span></div>
+              <div class="case-kpi"><b>独立运营</b><span>官网描述</span></div>
+              <div class="case-kpi"><b>10 人团队</b><span>官网团队规模时点</span></div>
+            </div>
+            <p>johackim 的博客清单收录 Plausible。Plausible 的切入点非常清楚：Google Analytics 太重、太复杂、隐私争议多，而大量网站只需要一个轻量、合规、易懂的流量面板。它开源代码建立信任，再用托管订阅收费，避免“开源 = 没商业模式”的陷阱。</p>
+            <div class="case-notes">
+              <p><strong>为什么能赚钱：</strong>用户为省心托管、合规、简洁体验付费；开源降低信任成本，托管降低运维成本。</p>
+              <p><strong>增长动作：</strong>隐私和反 Google Analytics 叙事天然适合内容营销、GitHub、HN 和 SEO。</p>
+              <p><strong>可复用点：</strong>开源项目如果要商业化，最好把“信任”留给开源，把“省心、托管、支持、团队功能”作为付费理由。</p>
+            </div>
+          </article>
+
+          <article class="case-card long">
+            <h3>Bannerbear / Jon Yongfook：把设计生成做成 API</h3>
+            <div class="case-meta"><span class="tag">API SaaS</span><span class="tag amber">$10k+ MRR</span><span class="tag blue">B2B 自动化</span></div>
+            <div class="case-kpis">
+              <div class="case-kpi"><b>$3k MRR</b><span>Indie Hackers 里程碑</span></div>
+              <div class="case-kpi"><b>$10k+ MRR</b><span>IH Podcast 标题记录</span></div>
+              <div class="case-kpi"><b>50/50</b><span>编码/营销建议</span></div>
+            </div>
+            <p>johackim 收录 Jon Yongfook。Bannerbear 是一个图片和视频自动生成 API，服务需要批量生成社交图、证书、营销图、视频素材的团队。它不是做一个“更好看的设计工具”，而是把重复设计产物变成可编程工作流。</p>
+            <div class="case-notes">
+              <p><strong>为什么能赚钱：</strong>B2B 用户有批量生成需求，人工设计成本高，API 自动化可以直接节省运营时间。</p>
+              <p><strong>增长动作：</strong>公开收入、长期 build in public、针对 no-code 和开发者渠道做集成、持续解释使用场景。</p>
+              <p><strong>可复用点：</strong>如果产品面向 B2B，API、模板、Zapier/Make 集成和案例页往往比“漂亮首页”更重要。</p>
+            </div>
+          </article>
+
+          <article class="case-card long">
+            <h3>HeadshotPro / Danny Postma：AI 热点里找高付费替代场景</h3>
+            <div class="case-meta"><span class="tag">AI 产品</span><span class="tag amber">$300k/月报道</span><span class="tag blue">SEO + 口碑</span></div>
+            <div class="case-kpis">
+              <div class="case-kpi"><b>$300k/月</b><span>Starter Story 阶段报道</span></div>
+              <div class="case-kpi"><b>30 天</b><span>构建周期报道</span></div>
+              <div class="case-kpi"><b>222k</b><span>月流量报道时点</span></div>
+            </div>
+            <p>johackim 收录 Danny Postma。HeadshotPro 的聪明之处不是“又做一个 AI 图片工具”，而是替代一个原本昂贵、麻烦、需要摄影师和修图的职业头像流程。企业员工头像、LinkedIn 头像、远程团队资料照都有明确需求，且用户愿意为结果付费。</p>
+            <div class="case-notes">
+              <p><strong>为什么能赚钱：</strong>AI 输出替代真实高成本服务，付费理由比“玩具型 AI”更强。</p>
+              <p><strong>增长动作：</strong>展示前后对比结果、口碑传播、SEO 抢占“AI headshot generator”等高意图关键词。</p>
+              <p><strong>反面提醒：</strong>AI 热点窗口很短，竞争会迅速复制；长期壁垒来自品牌、SEO、企业流程和结果质量。</p>
+            </div>
+          </article>
+
+          <article class="case-card long">
+            <h3>Testimonial.to / Damon Chen：让客户证言变成增长资产</h3>
+            <div class="case-meta"><span class="tag">B2B SaaS</span><span class="tag amber">$1M ARR</span><span class="tag blue">Affiliate + SEO</span></div>
+            <div class="case-kpis">
+              <div class="case-kpi"><b>$100k ARR</b><span>早期 AMA 记录</span></div>
+              <div class="case-kpi"><b>$1M/年</b><span>Indie Hackers 报道</span></div>
+              <div class="case-kpi"><b>4 年</b><span>达到百万年收入报道</span></div>
+            </div>
+            <p>虽然 Damon Chen 不在 johackim 的人物名单里，但 Testimonial.to 是 Indie Hackers 生态里很典型的高质量独立 SaaS 案例。它解决的是 SaaS、课程、服务商都需要的社会证明问题：如何收集、管理、展示文字和视频证言。这个需求和收入强相关，因为证言能提升转化率。</p>
+            <div class="case-notes">
+              <p><strong>为什么能赚钱：</strong>客户证言直接服务销售转化，B2B 用户愿意为“更容易收集和展示信任”付费。</p>
+              <p><strong>增长动作：</strong>Product Hunt/LTD 启动、持续 build in public、联盟分销、产品展示组件自带传播。</p>
+              <p><strong>可复用点：</strong>如果你的工具输出物会被用户公开展示，就要把“Powered by”“模板页”“嵌入组件”设计成自然传播机制。</p>
+            </div>
+          </article>
+
+          <article class="case-card long">
+            <h3>Alex West：从项目组合到个人利润叙事</h3>
+            <div class="case-meta"><span class="tag">Portfolio</span><span class="tag amber">$1M+ profit</span><span class="tag blue">个人品牌</span></div>
+            <div class="case-kpis">
+              <div class="case-kpi"><b>$1M+</b><span>官网展示利润</span></div>
+              <div class="case-kpi"><b>多个项目</b><span>组合式收入</span></div>
+              <div class="case-kpi"><b>内容产品</b><span>复盘和电子书</span></div>
+            </div>
+            <p>johackim 收录 Alex West。他的代表性不只在某一个产品，而在“个人项目组合 + 公开复盘 + 电子书/内容产品”的路径。相比单一 SaaS，这类路线更像把多年项目经验包装成可学习、可购买、可跟踪的个人品牌资产。</p>
+            <div class="case-notes">
+              <p><strong>为什么能赚钱：</strong>项目收入和内容收入互相增强；真实利润数字给内容产品提供信任背书。</p>
+              <p><strong>增长动作：</strong>持续公开项目进展、复盘失败和赚钱路径，把个人经历变成可销售知识。</p>
+              <p><strong>可复用点：</strong>如果你还没有一个大产品，可以先把连续小项目、实验和复盘沉淀成长期资产。</p>
+            </div>
+          </article>
+
+          <article class="case-card long">
+            <h3>Rootd / Ania Wysocka：非典型 SaaS 的独立产品路线</h3>
+            <div class="case-meta"><span class="tag">Mobile App</span><span class="tag amber">百万级年收入报道</span><span class="tag blue">长期积累</span></div>
+            <div class="case-kpis">
+              <div class="case-kpi"><b>300万+</b><span>下载量公开访谈阶段</span></div>
+              <div class="case-kpi"><b>5 位数 MRR</b><span>Indie Hackers 访谈</span></div>
+              <div class="case-kpi"><b>150+ 国家</b><span>IH 百万 ARR 榜单描述</span></div>
+            </div>
+            <p>Rootd 不是这三个库的核心案例，但 Indie Hackers 把 Ania Wysocka 列入百万年收入 solo founder 观察对象。它提醒我们：独立开发不只等于 B2B SaaS，也可以是移动应用、心理健康、教育、创作者工具等长期品类。Rootd 从创始人自己的恐慌发作经历出发，做的是高情绪强度场景。</p>
+            <div class="case-notes">
+              <p><strong>为什么能赚钱：</strong>用户痛点强、使用场景明确，订阅和应用商店分发结合后可长期积累。</p>
+              <p><strong>增长动作：</strong>应用商店优化、用户评价、定价实验、B2B 合作，让移动产品不只依赖一次性下载。</p>
+              <p><strong>可复用点：</strong>如果你做消费类产品，增长周期可能更长，但情绪价值、评分和长期留存会成为壁垒。</p>
+            </div>
+          </article>
+
+          <article class="case-card long">
+            <h3>共同模式：成功不是单点技巧</h3>
+            <div class="case-meta"><span class="tag">模式总结</span><span class="tag amber">小范围</span><span class="tag blue">强分发</span><span class="tag coral">低成本</span></div>
+            <div class="case-kpis">
+              <div class="case-kpi"><b>窄人群</b><span>先明确谁会买</span></div>
+              <div class="case-kpi"><b>可传播</b><span>内容/产品/输出物</span></div>
+              <div class="case-kpi"><b>轻团队</b><span>成本结构可承受</span></div>
+            </div>
+            <p>这些案例并不说明“发 Product Hunt 就会成功”，也不说明“模板、AI、开源、社区一定赚钱”。共同点是：范围小、目标人群明确、成本结构轻、发布节奏快，并且创始人有一个可信的分发面。赚钱多的项目通常不是一开始就追求“平台级大而全”，而是先在一个高意图场景里证明愿付费。</p>
+            <div class="case-notes">
+              <p><strong>最先问：</strong>我能持续触达谁？他们有没有已经花钱解决这个问题？我的方案能不能在 1 分钟内解释价值？</p>
+              <p><strong>再问：</strong>这个产品的输出物能不能自然传播？是否有 SEO 关键词、社区话题、模板、嵌入组件或公开成果？</p>
+              <p><strong>最后问：</strong>我该用哪个技术栈。工具栈是放大器，不是 PMF 的替代品。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="reveal" id="playbook">
+        <h2>把三个库合成一条启动路线图</h2>
+        <p class="lead">如果今天要从零开始做一个出海小产品，可以把三个库这样组合使用。</p>
+
+        <div class="two-col">
+          <div>
+            <h3>30 天行动拆解</h3>
+            <table>
+              <thead>
+                <tr><th>阶段</th><th>动作</th><th>主要参考</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>第 1-3 天</td><td>读 5 个案例，记录人群、痛点、收费方式、分发渠道。</td><td>mezod Case Studies</td></tr>
+                <tr><td>第 4-7 天</td><td>从你熟悉的人群里选一个窄市场，写 20 个具体问题。</td><td>mezod Posts / Books</td></tr>
+                <tr><td>第 8-14 天</td><td>做一个 landing page 或可点原型，先收邮件或预售。</td><td>iAmCorey 原型、UI、模板</td></tr>
+                <tr><td>第 15-21 天</td><td>用最熟悉技术栈做 MVP：登录、支付、核心功能、统计。</td><td>iAmCorey 前后端、数据库、支付、部署</td></tr>
+                <tr><td>第 22-30 天</td><td>发布到 Product Hunt、HN、Reddit、X、垂直社区，写复盘。</td><td>iAmCorey 推广 + johackim 人物内容</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <h3>路线图健康度评分</h3>
+            <div class="score">
+              <div class="bar"><span>市场聚焦</span><div class="bar-track"><div class="bar-fill" style="--value: 88%"></div></div><strong>88</strong></div>
+              <div class="bar"><span>上线速度</span><div class="bar-track"><div class="bar-fill" style="--value: 82%"></div></div><strong>82</strong></div>
+              <div class="bar"><span>分发可控</span><div class="bar-track"><div class="bar-fill" style="--value: 68%"></div></div><strong>68</strong></div>
+              <div class="bar"><span>成本控制</span><div class="bar-track"><div class="bar-fill" style="--value: 91%"></div></div><strong>91</strong></div>
+              <div class="bar"><span>可复制性</span><div class="bar-track"><div class="bar-fill" style="--value: 74%"></div></div><strong>74</strong></div>
+            </div>
+            <div class="callout">
+              <p>评分不是仓库评分，而是这套组合方法的执行健康度：工具栈能降低成本，但分发仍是最大不确定性。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="reveal" id="tools">
+        <h2>工具栈示例：从清单变成选择</h2>
+        <p class="lead">下面把 iAmCorey 的工具类别转成一个独立开发者真正会用到的 MVP 工具栈。点击筛选可以快速看不同阶段。</p>
+
+        <div class="filters" aria-label="工具筛选">
+          <button class="filter active" type="button" data-filter="all">全部</button>
+          <button class="filter" type="button" data-filter="idea">想法验证</button>
+          <button class="filter" type="button" data-filter="build">开发上线</button>
+          <button class="filter" type="button" data-filter="growth">增长运营</button>
+        </div>
+
+        <div class="resource-grid">
+          <article class="resource-card" data-kind="idea">
+            <h4>灵感与发布：Product Hunt、Indie Hackers、Hacker News、Reddit</h4>
+            <p>不是等产品完美后才发布，而是用这些社区验证标题、定位、需求强度和早期用户反馈。</p>
+          </article>
+          <article class="resource-card" data-kind="idea">
+            <h4>原型：v0、Figma、Framer、Webflow</h4>
+            <p>用于快速表达价值主张。独立开发早期更重要的是“用户是否懂、是否愿意点、是否愿意留邮箱”。</p>
+          </article>
+          <article class="resource-card" data-kind="build">
+            <h4>前端：React、Vue、Next.js、Astro</h4>
+            <p>如果要做 SaaS，Next.js 生态更容易串联登录、支付、部署和 SEO；内容站或目录站可优先考虑 Astro。</p>
+          </article>
+          <article class="resource-card" data-kind="build">
+            <h4>数据库与后端：Supabase、Firebase、Neon、FastAPI</h4>
+            <p>早期要选“你能最快做完闭环”的方案，不要为了未来规模牺牲验证速度。</p>
+          </article>
+          <article class="resource-card" data-kind="build">
+            <h4>登录与支付：Auth.js、Clerk、Stripe、Paddle、Lemon Squeezy</h4>
+            <p>出海产品要特别注意税务、订阅、退款、发票和目标地区可用性；支付不是只接一个 API。</p>
+          </article>
+          <article class="resource-card" data-kind="build">
+            <h4>部署：Vercel、Netlify、Cloudflare Pages、Render、Fly.io</h4>
+            <p>先追求稳定和低维护。独立开发者的时间通常比服务器成本更贵。</p>
+          </article>
+          <article class="resource-card" data-kind="growth">
+            <h4>统计：PostHog、Mixpanel、GA、Plausible、Umami</h4>
+            <p>早期至少要知道来源、转化、激活和留存，否则发布后只能凭感觉改产品。</p>
+          </article>
+          <article class="resource-card" data-kind="growth">
+            <h4>SEO：Search Console、Ahrefs、Semrush、Next SEO、OG 图片工具</h4>
+            <p>内容型、目录型、模板型产品很依赖长尾搜索；SEO 应该从 URL、标题和内容结构开始，而不是最后补。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="reveal" id="risks">
+        <h2>风险与筛选建议</h2>
+        <p class="lead">Awesome list 的问题是“看起来都值得收藏”。真正使用时，需要反过来按当前目标删掉大部分链接。</p>
+
+        <div class="grid-3">
+          <article class="warning">
+            <h4>链接和价格会过期</h4>
+            <p>尤其是课程、社区、SaaS 免费额度、支付方案和域名服务。选型前必须打开官网确认当前状态。</p>
+          </article>
+          <article class="warning">
+            <h4>案例容易被幸存者偏差放大</h4>
+            <p>ShipFast、Carrd、FeedbackPanda 都值得研究，但不能直接复制。要复制的是约束、分发和成本结构，而不是产品表象。</p>
+          </article>
+          <article class="warning">
+            <h4>工具越多，执行越慢</h4>
+            <p>早期工具栈最好控制在 6-8 个核心服务内：前端、数据库、登录、支付、部署、统计、邮件、错误监控。</p>
+          </article>
+        </div>
+
+        <h3>我会这样给使用优先级</h3>
+        <table>
+          <thead><tr><th>目标</th><th>优先看</th><th>跳过什么</th></tr></thead>
+          <tbody>
+            <tr><td>理解独立开发</td><td>mezod 的 Posts、Case Studies、Books</td><td>先跳过工具列表，避免收藏上瘾</td></tr>
+            <tr><td>建立信息流</td><td>johackim 的 Indie Hackers、Blogs、Podcasts</td><td>跳过不符合你市场的人设崇拜</td></tr>
+            <tr><td>做 MVP</td><td>iAmCorey 的模板、前后端、登录、支付、部署</td><td>跳过企业级复杂组件和过早优化</td></tr>
+            <tr><td>做增长</td><td>iAmCorey 的发布推广、统计、SEO</td><td>跳过没有目标用户聚集的泛渠道</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="reveal" id="sources">
+        <h2>来源与核验</h2>
+        <p class="lead">本报告使用 GitHub API、三个仓库 README，以及公开案例资料。所有收入/收购数字均按资料发布时点处理。</p>
+
+        <ul class="source-list">
+          <li><a href="https://github.com/mezod/awesome-indie">mezod/awesome-indie</a>：GitHub 仓库、README 分类、Case Studies、Books、Tools。</li>
+          <li><a href="https://github.com/johackim/awesome-indiehackers">johackim/awesome-indiehackers</a>：人物、博客、书、播客、社区和课程清单。</li>
+          <li><a href="https://github.com/iAmCorey/awesome-indie-hacker-tools">iAmCorey/awesome-indie-hacker-tools</a>：独立开发/出海开发技术栈及工具清单。</li>
+          <li><a href="https://techcrunch.com/2017/04/11/stripe-acquires-indie-hackers-a-knowledge-sharing-community-for-entrepreneurs/">TechCrunch：Stripe acquires Indie Hackers</a>。</li>
+          <li><a href="https://theygotacquired.com/community/indiehackers-acquired-by-stripe/">They Got Acquired：Indie Hackers acquired by Stripe</a>。</li>
+          <li><a href="https://www.indiehackers.com/podcast/140-arvid-kahl-of-feedbackpanda">Indie Hackers Podcast：Arvid Kahl / FeedbackPanda</a>。</li>
+          <li><a href="https://theygotacquired.com/saas/feedback-panda-acquired-by-sureswift-capital/">They Got Acquired：FeedbackPanda acquired by SureSwift Capital</a>。</li>
+          <li><a href="https://levels.io/indie-hackers-2/">Pieter Levels：Indie Hackers Podcast notes</a>。</li>
+          <li><a href="https://themakingof.carrd.co/">The Making of Carrd</a> 与 <a href="https://www.reddit.com/r/SaaS/comments/pnfzgw/hi_i_accidentally_bootstrapped_carrd_to_1m_arr_3/">AJ 的 Carrd Reddit AMA</a>。</li>
+          <li><a href="https://joshpigford.com/projects/baremetrics">Josh Pigford：Baremetrics 项目页</a> 与 <a href="https://www.indiehackers.com/product/baremetrics/indie-hackers-interview-2ff8b452b2">Indie Hackers Baremetrics 访谈</a>。</li>
+          <li><a href="https://www.indiehackers.com/post/case-study-shipfast-made-63k-in-revenue-in-60-days-8jj06RfVwjLR01CSDvxb">Indie Hackers：ShipFast made $63K in 60 Days</a>。</li>
+          <li><a href="https://www.indiehackers.com/post/how-a-tool-that-improves-the-ui-for-chatgpt-reached-10k-mo-only-a-few-months-after-launch-5e69b67949">Indie Hackers：TypingMind reached $10k/mo</a>。</li>
+          <li><a href="https://plausible.io/about">Plausible About</a>：独立、开源、隐私友好分析产品及 $1M ARR 说明。</li>
+          <li><a href="https://www.indiehackers.com/podcast/208-jon-yongfook">Indie Hackers Podcast：Jon Yongfook / Bannerbear $10K MRR</a>。</li>
+          <li><a href="https://www.indiehackers.com/product/bannerbear/reached-3000-mrr--MF0Uhsa8r3NLL3J5BQC">Bannerbear：Reached $3000 MRR</a>。</li>
+          <li><a href="https://www.starterstory.com/stories/headshotpro-breakdown">Starter Story：HeadshotPro $300K/month breakdown</a>。</li>
+          <li><a href="https://first-mrr.com/study/headshot-pro">FirstMRR：HeadshotPro word-of-mouth traction</a>。</li>
+          <li><a href="https://www.indiehackers.com/post/in-just-four-years-this-video-testimonial-platform-reached-1m-in-annual-revenue-totally-bootstrapped-5e7135b643">Indie Hackers：Testimonial.to reached $1M annual revenue</a>。</li>
+          <li><a href="https://www.indiehackers.com/post/hit-100k-arr-after-9-months-grinding-as-a-solo-founder-ama-584379b1f6">Indie Hackers：Damon Chen $100K ARR AMA</a>。</li>
+          <li><a href="https://www.alexwest.co/">Alex West：Not Business Advice</a>。</li>
+          <li><a href="https://www.indiehackers.com/post/starting-up/11-solo-indie-hackers-making-1m-in-annual-revenue-NRq6hCm3La6N6UliFRfE">Indie Hackers：11 solo indie hackers making $1M+ ARR</a>。</li>
+          <li><a href="https://www.indiehackers.com/post/631uqYhZjlqT77hstusp">Indie Hackers：Rootd app interview</a>。</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <p class="footer-note">生成时间：2026-06-03。建议浏览顺序：先看总览和核心观点，再看案例，最后把工具栈部分当 checklist 使用。键盘提示：按 <span class="kbd">Home</span> 回到顶部。</p>
+
+  <script>
+    const samples = {
+      mezod: {
+        title: "mezod/awesome-indie：从认知、案例到书单",
+        body: "代表内容包括 IndieHackers、Hacker News、Startups for the Rest of Us、Bootstrapped Web、Pieter Levels 的 12 Startups in 12 Months、Patrick McKenzie 的营销文章、Nomad List、Carrd、Baremetrics、FeedbackPanda 相关资源。",
+        items: ["怎么读：先读 Posts 和 Case Studies，不要一上来就囤工具。", "核心信号：小产品、可盈利、透明复盘、低固定成本、直接接触用户。", "适合产出：整理 10 个市场痛点、5 个可复刻分发渠道、3 个可测试 MVP。"]
+      },
+      johackim: {
+        title: "johackim/awesome-indiehackers：建立高质量信息源",
+        body: "它收录 Marc Lou、Tony Dinh、Alex West、Arvid Kahl、Pieter Levels、Jon Yongfook、Danny Postma、Jakob Greenfeld 等独立开发者，也收录 Plausible、Marketing Examples、Stacking The Bricks、The Bootstrapped Founder 等博客。",
+        items: ["怎么读：把它当订阅清单，而不是知识库。", "核心信号：人比工具更重要，长期观察创始人的发布、复盘、分发方式。", "适合产出：选 5 个与你目标市场相近的人，研究他们的产品组合和渠道。"]
+      },
+      iamcorey: {
+        title: "iAmCorey/awesome-indie-hacker-tools：产品上线工具栈地图",
+        body: "它覆盖 Product Hunt、Figma、Tailwind、Shadcn UI、VS Code、Cursor、Next.js、Supabase、Stripe、Paddle、Vercel、PostHog、Plausible、Ahrefs、Search Console 等工具。",
+        items: ["怎么读：按产品阶段筛选，而不是从头看到尾。", "核心信号：独立开发的基础设施已经足够成熟，关键瓶颈转向选题、分发和留存。", "适合产出：为自己的 MVP 写一份技术栈决策表，明确每个工具解决什么风险。"]
+      }
+    };
+
+    const samplePanel = document.querySelector("#samplePanel");
+    document.querySelectorAll(".tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((item) => item.classList.remove("active"));
+        tab.classList.add("active");
+        const data = samples[tab.dataset.target];
+        samplePanel.innerHTML = `
+          <h3>${data.title}</h3>
+          <p>${data.body}</p>
+          <ul>${data.items.map((item) => `<li><strong>${item.split("：")[0]}：</strong>${item.split("：").slice(1).join("：")}</li>`).join("")}</ul>
+        `;
+      });
+    });
+
+    document.querySelectorAll(".filter").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".filter").forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+        const filter = button.dataset.filter;
+        document.querySelectorAll(".resource-card").forEach((card) => {
+          card.dataset.hidden = filter !== "all" && card.dataset.kind !== filter ? "true" : "false";
+        });
+      });
+    });
+
+    const sections = [...document.querySelectorAll("main section")];
+    const navLinks = [...document.querySelectorAll(".toc a")];
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add("show");
+      });
+    }, { threshold: 0.12 });
+    sections.forEach((section) => revealObserver.observe(section));
+
+    const activeObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach((link) => {
+          link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
+        });
+      });
+    }, { rootMargin: "-35% 0px -55% 0px", threshold: 0 });
+    sections.forEach((section) => activeObserver.observe(section));
+
+    const progress = document.querySelector("#progress");
+    const updateProgress = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+      progress.style.width = `${pct}%`;
+    };
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+  </script>
+</body>
+</html>
